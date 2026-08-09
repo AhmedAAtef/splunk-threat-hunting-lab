@@ -190,15 +190,7 @@ index=main sourcetype=windows_apache_access | table _time, clientip, uri_query, 
 
 ---
 
-## 🔐 Instructor Notes
 
-The lab includes a **password-protected answer key** (`admin_answers.html`) accessible via the **"Instructor / Admin"** button on the challenge portal.
-
-**Admin Password:** (Provided by Instructor)
-
-> ⚠️ The `admin_answers.html` and `answers.md` files are in `.gitignore`. Do not publish them publicly.
-
----
 
 ## 🧰 Tech Stack
 
