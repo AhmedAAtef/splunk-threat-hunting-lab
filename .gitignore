@@ -1,11 +1,1 @@
-# Protect the admin answer key from being published
-admin_answers.html
-answers.md
 
-# Generated data files (too large for GitHub)
-splunk_apps/lab_config/data/usabank_telemetry.json
-splunk_apps/lab_config/data/conti_telemetry.json
-splunk_apps/lab_config/data/web_telemetry.json
-
-# Docker artifacts
-.docker/
