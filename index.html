@@ -486,11 +486,11 @@
                 </div>
                 <span class="format-info">Format: filename.pdf.exe</span>
                 <button class="btn-hint" id="btn-hint-1" onclick="toggleHint(1)">Show Hint</button>
-                <div class="hint-box" id="hint-1">Look in Sysmon Event ID 1 logs. Filter by <span class="spl">index=main EventCode=1 Image="*certutil*"</span> and examine the CommandLine field for the downloaded filename.</div>
+                <div class="hint-box" id="hint-1">Look in Sysmon Event ID 1 logs. Filter by <span class="spl">index=main EventCode=1 CommandLine="*certutil*"</span> and examine the CommandLine field for the downloaded filename.</div>
                 <div class="solution-box">
                     <div class="solution-title">✔️ Correct! Write-up:</div>
                     <p>The spearphishing attachment masqueraded as an invoice PDF but was a Windows executable. <code>certutil.exe</code> was used as a Living-off-the-Land binary to download it from a malicious domain.</p>
-                    <div class="spl-query">index=main sourcetype="XmlWinEventLog:Sysmon" EventCode=1 Image="*certutil*"</div>
+                    <div class="spl-query">index=main sourcetype="XmlWinEventLog:Sysmon" EventCode=1 CommandLine="*certutil*"</div>
                 </div>
             </div>
 
