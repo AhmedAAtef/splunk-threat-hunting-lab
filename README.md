@@ -1,5 +1,15 @@
 # 🛡️ USABank Splunk SOC Threat Hunting Lab
 
+> «اللَّهُمَّ انْفَعْنَا بِمَا عَلَّمْتَنَا، وَعَلِّمْنَا مَا يَنْفَعُنَا، وَزِدْنَا عِلْمًا»<br>
+> إن كان هناك توفيق وتمام فمن الله وحده، وإن كان هناك تقصير فمني ومن الشيطان.
+
+![Docker](https://img.shields.io/badge/DOCKER-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Splunk](https://img.shields.io/badge/SPLUNK-000000?style=for-the-badge&logo=splunk&logoColor=white)
+![Python](https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![WSL 2](https://img.shields.io/badge/WSL_2-0078D4?style=for-the-badge&logo=windows&logoColor=white)
+![Threat Hunting](https://img.shields.io/badge/THREAT_HUNTING-5c5c5c?style=for-the-badge)
+![MITRE ATT&CK](https://img.shields.io/badge/MITRE_ATT%26CK-EF4444?style=for-the-badge)
+
 > **Advanced Threat Hunting Lab** — Simulate real-world APT attacks, ransomware incidents, and web exploits using Splunk Enterprise.
 
 **Created by:** Ahmed Atef &nbsp;|&nbsp; [LinkedIn](https://www.linkedin.com/in/ahmedatefmabed/) &nbsp;|&nbsp; 📞 01029928316
