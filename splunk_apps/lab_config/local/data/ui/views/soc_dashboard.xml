@@ -1,0 +1,105 @@
+<dashboard version="1.1" theme="dark">
+  <label>Security Operations Center (SOC) Overview</label>
+  <description>A single pane of glass for monitoring endpoints, networks, and applications across the USABank environment.</description>
+  <row>
+    <panel>
+      <title>Total Security Events</title>
+      <single>
+        <search>
+          <query>index=main | stats count</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="colorBy">value</option>
+        <option name="colorMode">block</option>
+        <option name="numberPrecision">0</option>
+        <option name="rangeColors">["0x53a051","0x0877a6","0xf8be34","0xf1813f","0xdc4e41"]</option>
+        <option name="rangeValues">[0,30,70,100]</option>
+        <option name="showSparkline">1</option>
+        <option name="showTrendIndicator">1</option>
+        <option name="trendColorInterpretation">standard</option>
+        <option name="trendDisplayMode">absolute</option>
+        <option name="unitPosition">after</option>
+        <option name="useColors">0</option>
+        <option name="useThousandSeparators">1</option>
+      </single>
+    </panel>
+    <panel>
+      <title>Events by Data Source</title>
+      <chart>
+        <search>
+          <query>index=main | stats count by sourcetype</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">pie</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Sysmon &amp; Windows Security Alerts (Top Event Codes)</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype="XmlWinEventLog*" | stats count by EventCode</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">bar</option>
+        <option name="charting.drilldown">none</option>
+        <option name="charting.legend.placement">none</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Firewall Traffic Over Time (Bytes Out)</title>
+      <chart>
+        <search>
+          <query>index=main sourcetype=firewall_traffic | timechart sum(bytes_out) by dest_ip</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Recent Suspicious Processes (Sysmon EventCode=1)</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="XmlWinEventLog:Sysmon" EventCode=1 | table _time, Computer, User, Image, CommandLine | sort -_time | head 20</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+        <option name="refresh.display">progressbar</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Web Server Errors (Apache 500s)</title>
+      <table>
+        <search>
+          <query>index=main sourcetype="windows_apache_error" OR status=500 | table _time, host, clientip, uri_path, uri_query, message, status | sort -_time</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+    <panel>
+      <title>Banking Transactions (USABank App)</title>
+      <table>
+        <search>
+          <query>index=main sourcetype=usabank_app_audit action=wire_transfer | table _time, user, target_account, amount, src_ip</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>

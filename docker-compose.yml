@@ -1,0 +1,17 @@
+
+services:
+  splunk:
+    image: splunk/splunk:latest
+    container_name: splunk-enterprise
+    environment:
+      - SPLUNK_START_ARGS=--accept-license
+      - SPLUNK_GENERAL_TERMS=--accept-sgt-current-at-splunk-com
+      - SPLUNK_PASSWORD=SplunkLab123!
+      - SPLUNK_HTTP_ENABLESSL=false
+    ports:
+      - "8000:8000" # Splunk Web
+      - "8089:8089" # Splunk API
+    volumes:
+      # Map the lab configuration app to Splunk's apps directory
+      - ./splunk_apps/lab_config:/opt/splunk/etc/apps/lab_config
+    restart: unless-stopped
